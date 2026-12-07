@@ -1,0 +1,205 @@
+
+
+:root {
+  --wine:    #2b0f1c;   
+  --wine-2:  #4a1730;
+  --ember:   #ff5a36;  
+  --saffron: #ffb703;   
+  --teal:    #14b8a6;   
+  --cream:   #fff6ea;   
+  --ink:     #2a1b22;
+
+  --brand-gradient: linear-gradient(135deg, var(--ember), var(--saffron));
+
+  /* نغيّر ألوان Bootstrap نفسها عبر متغيراته */
+  --bs-primary: var(--ember);
+  --bs-primary-rgb: 255, 90, 54;
+  --bs-body-font-family: "Tajawal", system-ui, sans-serif;
+  --bs-body-color: var(--ink);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: var(--bs-body-font-family); }
+
+/* ---------- أزرار Bootstrap بألوان الموقع ---------- */
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-bg: var(--ember);
+  --bs-btn-hover-bg: var(--ember);
+  --bs-btn-active-bg: var(--ember);
+  background-image: var(--brand-gradient);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 90, 54, .35);
+  transition: transform .25s, box-shadow .25s, filter .25s;
+}
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 10px 24px rgba(255, 90, 54, .45); }
+
+.btn-outline-primary {
+  --bs-btn-color: var(--ember);
+  --bs-btn-border-color: var(--ember);
+  --bs-btn-hover-bg: var(--ember);
+  --bs-btn-hover-border-color: var(--ember);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--ember);
+  --bs-btn-active-border-color: var(--ember);
+  font-weight: 700;
+}
+
+/* عناصر مشتركة */
+.section { padding: 5rem 0; }
+.eyebrow { display: block; color: var(--ember); font-weight: 800; letter-spacing: 1px; margin-bottom: .4rem; }
+.section-title {
+  font-weight: 800;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);     /* خط متجاوب */
+  color: var(--wine);
+}
+.text-md-start { text-align: start; }
+
+/* ==========================================================
+    شريط التنقل
+   ========================================================== */
+.navbar {
+  --bs-dark-rgb: 43, 15, 28;                 /* يجعل bg-dark بلون النبيذ بدل الرمادي */
+  border-bottom: 3px solid var(--saffron);
+  backdrop-filter: blur(8px);
+}
+.navbar.bg-dark { --bs-bg-opacity: .94; }
+.navbar-brand { font-weight: 800; font-size: 1.3rem; color: var(--saffron) !important; }
+.navbar .nav-link { font-weight: 500; transition: color .2s; }
+.navbar .nav-link:hover { color: var(--saffron); }
+
+/* ==========================================================
+    عرض الشرائح
+   ========================================================== */
+.carousel-item img {
+  height: 100vh;
+  min-height: 560px;
+  object-fit: cover;                          /* قصّ الصورة لتملأ المساحة دون تشويه */
+  background: var(--wine-2);                  /* لون احتياطي لو تأخرت الصورة */
+}
+/* طبقة داكنة متدرجة فوق الصورة لوضوح النص */
+.carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(43,15,28,.55), rgba(43,15,28,.35) 40%, rgba(43,15,28,.85));
+}
+.carousel-caption {
+  z-index: 2;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-45%);
+  text-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+.carousel-caption h1 { font-size: clamp(2rem, 6vw, 3.8rem); }
+.carousel-indicators [data-bs-target] { background-color: var(--saffron); height: 4px; }
+
+/* ==========================================================
+    بطاقات القائمة
+   ========================================================== */
+.menu-section { background: var(--cream); }
+
+.menu-section .card {
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(43, 15, 28, .08);
+  transition: transform .3s, box-shadow .3s;
+}
+.menu-section .card:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(255, 90, 54, .2); }
+
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #ffd9b8, #ffb89a);
+  transition: transform .5s;
+}
+.card:hover .card-img-top { transform: scale(1.08); }
+
+.card-title { font-weight: 800; color: var(--wine); }
+.price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================
+    من نحن
+   ========================================================== */
+.about-section { background: #fff; }
+.about-img-wrap { position: relative; }
+
+/* مربع ملوّن خلف الصورة كزخرفة */
+.about-img-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 24px -16px -16px 24px;
+  border-radius: 1.5rem;
+  background: var(--brand-gradient);
+  opacity: .9;
+  z-index: 0;
+}
+.about-img-wrap img { position: relative; z-index: 1; }
+
+.check-list li { position: relative; padding-inline-start: 2.2rem; margin-bottom: .6rem; font-weight: 500; }
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 2px;
+  width: 1.5rem; height: 1.5rem;
+  display: grid; place-items: center;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+/* شريط الحجز */
+.cta-section {
+  padding: 4rem 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,183,3,.35), transparent 40%),
+    linear-gradient(135deg, var(--wine), var(--wine-2));
+}
+
+/* ==========================================================
+    النافذة المنبثقة
+   ========================================================== */
+.modal-content { border: 0; border-radius: 20px; overflow: hidden; }
+.modal-header { background: var(--brand-gradient); color: #fff; border: 0; }
+.modal-title { font-weight: 800; }
+.form-label { font-weight: 700; color: var(--wine); }
+.form-control, .form-select { border-radius: 12px; padding: .65rem .9rem; border-color: #e6d6c8; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 .25rem rgba(255, 90, 54, .2);
+}
+
+/* ==========================================================
+    التذييل
+   ========================================================== */
+.footer { background: var(--wine); color: #d9c7cf; padding: 4rem 0 1.5rem; }
+.footer h5 { color: var(--saffron); font-weight: 800; margin-bottom: 1.2rem; }
+.footer a { color: #fff; text-decoration: none; }
+.footer a:hover { color: var(--saffron); }
+.footer address { line-height: 2; font-style: normal; }
+.footer .hours li { padding: .35rem 0; border-bottom: 1px dashed rgba(255,255,255,.12); }
+.footer .hours span { color: var(--teal); font-weight: 700; }
+.footer hr { border-color: rgba(255,255,255,.15); }
+
+/* ---------- شاشات صغيرة ---------- */
+@media (max-width: 575.98px) {
+  .section { padding: 3.5rem 0; }
+  .carousel-item img { min-height: 520px; }
+}
